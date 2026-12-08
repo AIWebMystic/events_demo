@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia Events — Event Management Showcase",
+  "description": "Reusable demo website for local event management companies featuring an interactive logo landing screen, dedicated event sections, services, about, auto-scrolling gallery, and contact inquiry form.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

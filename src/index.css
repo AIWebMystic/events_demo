@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-royal-maroon: #8b1e3f;
+  --color-royal-maroon-dark: #6d1530;
+  --color-deep-velvet: #220b12;
+  --color-marigold: #c58b2a;
+  --color-marigold-dark: #946212;
+  --color-ivory-canvas: #fcfbf8;
+  --color-sandal-surface: #f6f1e7;
+  --color-ink: #231116;
+  --color-hairline: #e6ddd0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth GPU-composited continuous auto-scrolling gallery tracks */
+@keyframes gallery-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gallery-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gallery-left {
+  display: flex;
+  width: max-content;
+  animation: gallery-scroll-left 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-gallery-right {
+  display: flex;
+  width: max-content;
+  animation: gallery-scroll-right 48s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gallery-left,
+  .animate-gallery-right {
+    animation-duration: 120s;
+  }
+}
